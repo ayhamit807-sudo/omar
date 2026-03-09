@@ -1,0 +1,395 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dog Palace Elite | الفخامة في رعاية الأصدقاء</title>
+    
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;800&family=Tajawal:wght@400;700&display=swap" rel="stylesheet">
+    
+    <style>
+        :root {
+            --primary: #1a5f7a; /* أزرق ملكي عميق */
+            --secondary: #159895; /* تركوازي عصري */
+            --accent: #eb6440; /* برتقالي مرجاني للفت الانتباه */
+            --light-bg: #f0f5f9;
+            --white: #ffffff;
+            --text-dark: #2c3333;
+            --shadow: 0 10px 30px rgba(0,0,0,0.08);
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            transition: all 0.3s ease;
+        }
+
+        body {
+            font-family: 'Cairo', sans-serif;
+            background-color: var(--light-bg);
+            color: var(--text-dark);
+            scroll-behavior: smooth;
+        }
+
+        /* الهيدر الجديد - Hero Section */
+        header {
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            color: white;
+            padding: 100px 20px;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        header::after {
+            content: "🐾";
+            position: absolute;
+            font-size: 200px;
+            opacity: 0.1;
+            bottom: -50px;
+            right: -20px;
+        }
+
+        header h1 {
+            font-size: 3.5rem;
+            font-weight: 800;
+            margin-bottom: 15px;
+            letter-spacing: -1px;
+        }
+
+        header p {
+            font-size: 1.2rem;
+            max-width: 600px;
+            margin: 0 auto;
+            opacity: 0.9;
+        }
+
+        /* ناف بار عصري عائم */
+        nav {
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(10px);
+            padding: 15px;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            display: flex;
+            justify-content: center;
+            gap: 10px;
+            box-shadow: 0 2px 15px rgba(0,0,0,0.05);
+            flex-wrap: wrap;
+        }
+
+        nav button {
+            background: transparent;
+            border: none;
+            padding: 12px 20px;
+            font-family: 'Cairo', sans-serif;
+            font-weight: 600;
+            color: var(--primary);
+            cursor: pointer;
+            border-radius: 50px;
+            font-size: 15px;
+        }
+
+        nav button:hover, nav button.active-btn {
+            background: var(--primary);
+            color: white;
+            box-shadow: 0 5px 15px rgba(26, 95, 122, 0.3);
+        }
+
+        /* الصفحات والمحتوى */
+        .container {
+            max-width: 1100px;
+            margin: 40px auto;
+            padding: 0 20px;
+        }
+
+        .page {
+            display: none;
+            animation: slideUp 0.6s ease;
+        }
+
+        .show { display: block; }
+
+        @keyframes slideUp {
+            from { opacity: 0; transform: translateY(40px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .main-card {
+            background: var(--white);
+            border-radius: 24px;
+            padding: 50px;
+            box-shadow: var(--shadow);
+            margin-bottom: 30px;
+            border: 1px solid rgba(0,0,0,0.02);
+        }
+
+        .title-group {
+            margin-bottom: 30px;
+            border-right: 6px solid var(--accent);
+            padding-right: 20px;
+        }
+
+        .title-group h2 {
+            font-size: 2.2rem;
+            color: var(--primary);
+        }
+
+        /* تنسيق الصور الاحترافي */
+        .img-box {
+            position: relative;
+            margin: 30px 0;
+            border-radius: 20px;
+            overflow: hidden;
+            box-shadow: 0 20px 40px rgba(0,0,0,0.15);
+        }
+
+        img {
+            width: 100%;
+            height: auto;
+            display: block;
+        }
+
+        /* شبكة الخدمات والباقات */
+        .grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 25px;
+            margin-top: 40px;
+        }
+
+        .feature-item {
+            background: #f8fafc;
+            padding: 30px;
+            border-radius: 20px;
+            text-align: center;
+            border: 1px solid #edf2f7;
+        }
+
+        .feature-item i {
+            font-size: 40px;
+            color: var(--secondary);
+            margin-bottom: 15px;
+            display: block;
+        }
+
+        .price-tag {
+            background: var(--primary);
+            color: white;
+            padding: 30px;
+            border-radius: 20px;
+            position: relative;
+        }
+
+        .price-tag h3 { margin-bottom: 10px; color: #7de5ed; }
+        .amount { font-size: 2.5rem; font-weight: 800; display: block; }
+
+        /* الفروع */
+        .branch-list {
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+        }
+
+        .branch-card {
+            background: white;
+            padding: 20px;
+            border-radius: 15px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border: 1px solid #eee;
+        }
+
+        footer {
+            background: var(--text-dark);
+            color: #94a3b8;
+            padding: 60px 20px;
+            text-align: center;
+            margin-top: 80px;
+        }
+
+        footer h2 { color: white; margin-bottom: 15px; }
+
+        /* تحسينات للجوال */
+        @media (max-width: 768px) {
+            header h1 { font-size: 2.5rem; }
+            .main-card { padding: 25px; }
+            nav button { padding: 10px 15px; font-size: 14px; }
+        }
+    </style>
+</head>
+<body>
+
+<header>
+    <h1>DOG PALACE ELITE</h1>
+    <p>أكثر من مجرد فندق.. إنه وطن بديل لصديقك الأوفى في أرقى أحياء العاصمة.</p>
+</header>
+
+<nav id="navbar">
+    <button onclick="nav('home')" class="active-btn">الرئيسية</button>
+    <button onclick="nav('about')">من نحن</button>
+    <button onclick="nav('services')">خدماتنا</button>
+    <button onclick="nav('packages')">الباقات والأسعار</button>
+    <button onclick="nav('branches')">فروعنا العالمية</button>
+    <button onclick="nav('contact')">تواصل معنا</button>
+</nav>
+
+<div class="container">
+
+    <div id="home" class="page show">
+        <div class="main-card">
+            <div class="title-group">
+                <h2>مرحباً بكم في عالم الرفاهية</h2>
+                <p>الريادة في مجال استضافة الحيوانات الأليفة</p>
+            </div>
+            <div class="img-box">
+                <img src="https://images.unsplash.com/photo-1543466835-00a7907e9de1" alt="Dog Palace">
+            </div>
+            <p style="font-size: 1.2rem; line-height: 1.9;">
+                يعد <b>Dog Palace Elite</b> أول وجهة متكاملة في الشرق الأوسط تجمع بين خدمات الفندقة الراقية والتدريب السلوكي المتقدم. نحن لا نوفر فقط غرفاً للمبيت، بل نصمم تجربة يومية غنية بالنشاط، التفاعل الاجتماعي، والرعاية الصحية الفائقة. فريقنا المكون من خبراء معتمدين دولياً يضمن أن يعود إليك كلبك وهو في أفضل حالاته الجسدية والنفسية.
+            </p>
+        </div>
+    </div>
+
+    <div id="about" class="page">
+        <div class="main-card">
+            <div class="title-group">
+                <h2>قصتنا ورؤيتنا</h2>
+            </div>
+            <p style="font-size: 1.1rem; line-height: 1.8;">
+                بدأت رحلتنا في عام 2010 بشغف بسيط: "توفير مكان آمن للكلاب". اليوم، تحول هذا الشغف إلى أكبر سلسلة فنادق كلاب فاخرة. نحن نؤمن بأن كل كلب له شخصية فريدة، ولذلك فإن برامجنا مصممة لتناسب احتياجات كل فصيلة وكل عمر. رؤيتنا هي وضع معايير جديدة لرفاهية الحيوانات الأليفة حول العالم.
+            </p>
+            <div class="grid">
+                <div class="feature-item">
+                    <h3>رؤيتنا</h3>
+                    <p>أن نكون الخيار الأول والآمن لكل مربي حيوان يبحث عن الجودة.</p>
+                </div>
+                <div class="feature-item">
+                    <h3>قيمنا</h3>
+                    <p>الأمان، الحب، النظافة، والشفافية التامة مع أصحاب الكلاب.</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div id="services" class="page">
+        <div class="main-card">
+            <div class="title-group">
+                <h2>خدماتنا المتكاملة</h2>
+            </div>
+            <div class="grid">
+                <div class="feature-item">
+                    <h3>🏨 أجنحة فندقية</h3>
+                    <p>أجنحة مكيفة ومجهزة بكاميرات مراقبة تعمل 24 ساعة لمراقبة أليفك.</p>
+                </div>
+                <div class="feature-item">
+                    <h3>🍏 تغذية صحية</h3>
+                    <p>وجبات طازجة ومتوازنة معدة من قبل خبراء تغذية بيطريين.</p>
+                </div>
+                <div class="feature-item">
+                    <h3>🎾 نادي الألعاب</h3>
+                    <p>مساحات واسعة مجهزة بألعاب ذكاء وأنشطة لتفريغ الطاقة.</p>
+                </div>
+                <div class="feature-item">
+                    <h3>✂️ سبا وتزيين</h3>
+                    <p>خدمات قص الشعر، الاستحمام، وتنظيف الأسنان بأرقى المنتجات.</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div id="packages" class="page">
+        <div class="main-card">
+            <div class="title-group">
+                <h2>باقات الإقامة والأسعار</h2>
+            </div>
+            <div class="grid">
+                <div class="price-tag">
+                    <h3>الباقة الملكية</h3>
+                    <p>جناح VIP، 4 جلسات تدريب، سبا مجاني</p>
+                    <span class="amount">150$ <small>/ليلة</small></span>
+                </div>
+                <div class="price-tag" style="background: var(--secondary);">
+                    <h3>الباقة الذهبية</h3>
+                    <p>غرفة خاصة، 2 جلسة لعب، وجبات بريميوم</p>
+                    <span class="amount">85$ <small>/ليلة</small></span>
+                </div>
+                <div class="price-tag" style="background: #64748b;">
+                    <h3>الباقة الأساسية</h3>
+                    <p>مبيت مريح، رعاية طبية، تنزه يومي</p>
+                    <span class="amount">45$ <small>/ليلة</small></span>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div id="branches" class="page">
+        <div class="main-card">
+            <div class="title-group">
+                <h2>انتشارنا حول العالم</h2>
+            </div>
+            <div class="branch-list">
+                <div class="branch-card">
+                    <span>📍 الرياض - حي النرجس (المقر الرئيسي)</span>
+                    <strong>مفتوح 24 ساعة</strong>
+                </div>
+                <div class="branch-card">
+                    <span>📍 دبي - منطقة القوز</span>
+                    <strong>خدمة VIP</strong>
+                </div>
+                <div class="branch-card">
+                    <span>📍 عمان - عبدون</span>
+                    <strong>أحدث المرافق</strong>
+                </div>
+                <div class="branch-card">
+                    <span>📍 لندن - نايتسبريدج</span>
+                    <strong>فرعنا العالمي</strong>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div id="contact" class="page">
+        <div class="main-card" style="text-align: center;">
+            <div class="title-group">
+                <h2>اتصل بنا اليوم</h2>
+            </div>
+            <p>نحن جاهزون لاستقبال استفساراتكم وحجوزاتكم على مدار الساعة.</p>
+            <div style="margin-top: 30px;">
+                <h3 style="color: var(--accent);">📞 +966 5XX XXX XXX</h3>
+                <p>📩 bookings@dogpalace-elite.com</p>
+                <button style="background: var(--accent); color: white; padding: 20px 50px; border-radius: 50px; font-size: 18px; margin-top: 20px; border:none; cursor: pointer;">احجز جولة تعريفية الآن</button>
+            </div>
+        </div>
+    </div>
+
+</div>
+
+<footer>
+    <h2>DOG PALACE ELITE</h2>
+    <p>بوابتك لعالم الرفاهية الحيوانية. جميع الحقوق محفوظة © 2026</p>
+    <p style="margin-top: 20px; font-size: 12px;">تصميم وتطوير: فريق أيهم الإبداعي</p>
+</footer>
+
+<script>
+    function nav(pageId) {
+        // 1. إخفاء جميع الصفحات
+        document.querySelectorAll('.page').forEach(p => p.classList.remove('show'));
+        
+        // 2. إظهار الصفحة المطلوبة
+        document.getElementById(pageId).classList.add('show');
+        
+        // 3. تحديث الأزرار
+        document.querySelectorAll('nav button').forEach(btn => btn.classList.remove('active-btn'));
+        event.currentTarget.classList.add('active-btn');
+        
+        // 4. الانتقال للأعلى بسلاسة
+        window.scrollTo({top: 0, behavior: 'smooth'});
+    }
+</script>
+
+</body>
+</html>
